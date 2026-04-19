@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday — Sakthi Devi</title>
+  <style>
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    @keyframes heartbeat { 0%,100%{transform:scale(1)} 50%{transform:scale(1.2)} }
+    @keyframes fall { 0%{transform:translateY(-40px) rotate(0deg);opacity:1} 100%{transform:translateY(110vh) rotate(360deg);opacity:0} }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes twinkle { 0%,100%{opacity:0.2;transform:scale(0.8)} 50%{opacity:1;transform:scale(1.2)} }
+    @keyframes shimmer { 0%{background-position:200%} 100%{background-position:-200%} }
+    @keyframes glowPulse { 0%,100%{text-shadow:0 0 10px #ff2d55,0 0 30px #ff6b8a} 50%{text-shadow:0 0 25px #ff2d55,0 0 60px #ff0040,0 0 90px #ff6b8a} }
+    @keyframes rotateSlow { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+    @keyframes borderGlow { 0%,100%{border-color:rgba(255,45,85,0.3)} 50%{border-color:rgba(255,45,85,0.8)} }
+    @keyframes rise { 0%{transform:translateY(40px) scale(0.8);opacity:0} 100%{transform:translateY(0) scale(1);opacity:1} }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Georgia, serif;
+      min-height: 100vh;
+      background: linear-gradient(160deg, #1a0008 0%, #3d0018 35%, #1a000f 65%, #0d0005 100%);
+      color: #ffe0ea;
+      overflow-x: hidden;
+      position: relative;
+      padding-bottom: 60px;
+    }
+
+    /* Deep rose vignette overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(200,0,50,0.18) 0%, transparent 70%),
+                  radial-gradient(ellipse at 0% 100%, rgba(180,0,60,0.12) 0%, transparent 60%),
+                  radial-gradient(ellipse at 100% 50%, rgba(160,0,80,0.1) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .stars-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 1;
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      animation: twinkle linear infinite;
+    }
+
+    .petal {
+      position: fixed;
+      pointer-events: none;
+      z-index: 2;
+      animation: fall linear infinite;
+    }
+
+    /* Floating orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      animation: float ease-in-out infinite;
+      filter: blur(60px);
+    }
+
+    .hero {
+      position: relative; z-index: 3;
+      text-align: center;
+      padding: 70px 24px 44px;
+    }
+
+    .heart-wrap {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .heart-icon {
+      font-size: 64px;
+      display: inline-block;
+      animation: heartbeat 1.3s ease-in-out infinite;
+      filter: drop-shadow(0 0 24px #ff2d55) drop-shadow(0 0 48px #ff0040);
+      color: #ff2d55;
+    }
+
+    .heart-ring {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 100px; height: 100px;
+      margin: -50px 0 0 -50px;
+      border: 1px solid rgba(255,45,85,0.4);
+      border-radius: 50%;
+      animation: rotateSlow 8s linear infinite;
+    }
+    .heart-ring::after {
+      content: '';
+      position: absolute;
+      top: -3px; left: 50%;
+      width: 6px; height: 6px;
+      background: #ff2d55;
+      border-radius: 50%;
+      margin-left: -3px;
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 6.5vw, 48px);
+      font-weight: 400;
+      margin-top: 18px;
+      background: linear-gradient(90deg, #ff6b8a, #ffd4a0, #ff2d55, #ffb3c6, #ffd4a0, #ff6b8a);
+      background-size: 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 5s linear infinite;
+      line-height: 1.25;
+    }
+
+    .hero-sub {
+      margin-top: 12px;
+      font-size: 15px;
+      color: #ff8fa3;
+      letter-spacing: 0.05em;
+      opacity: 0.88;
+      font-style: italic;
+    }
+
+    .name-badge {
+      display: inline-block;
+      margin-top: 20px;
+      background: rgba(255,45,85,0.12);
+      border: 0.5px solid rgba(255,45,85,0.55);
+      border-radius: 999px;
+      padding: 9px 32px;
+      font-size: 16px;
+      color: #ffb3c6;
+      letter-spacing: 0.07em;
+      animation: borderGlow 3s ease-in-out infinite;
+    }
+
+    /* Decorative rose line */
+    .rose-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 8px auto;
+      position: relative; z-index: 3;
+    }
+    .rose-line-bar {
+      height: 1px;
+      width: 80px;
+      background: linear-gradient(90deg, transparent, rgba(255,45,85,0.6));
+    }
+    .rose-line-bar.right {
+      background: linear-gradient(90deg, rgba(255,45,85,0.6), transparent);
+    }
+    .rose-dot {
+      font-size: 18px;
+      color: #ff2d55;
+      filter: drop-shadow(0 0 6px #ff2d55);
+    }
+
+    .section {
+      position: relative; z-index: 3;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section-label {
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #ff8fa3;
+      opacity: 0.7;
+      margin-bottom: 26px;
+    }
+
+    .quote-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .quote-card {
+      background: linear-gradient(135deg, rgba(255,45,85,0.07) 0%, rgba(180,0,40,0.04) 100%);
+      border: 0.5px solid rgba(255,45,85,0.2);
+      border-radius: 20px;
+      padding: 28px 30px;
+      animation: fadeIn 0.7s ease both;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+
+    .quote-card:hover {
+      border-color: rgba(255,45,85,0.5);
+    }
+
+    .quote-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: linear-gradient(180deg, #ff2d55, #ff8fa3, #ffd4a0);
+      border-radius: 3px 0 0 3px;
+    }
+
+    .quote-card::after {
+      content: '';
+      position: absolute;
+      bottom: -30px; right: -30px;
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,45,85,0.08) 0%, transparent 70%);
+    }
+
+    .quote-card:nth-child(2) { animation-delay: 0.1s; }
+    .quote-card:nth-child(3) { animation-delay: 0.2s; }
+    .quote-card:nth-child(4) { animation-delay: 0.3s; }
+    .quote-card:nth-child(5) { animation-delay: 0.4s; }
+    .quote-card:nth-child(6) { animation-delay: 0.5s; }
+
+    .quote-number {
+      font-size: 11px;
+      color: #ff2d55;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+      display: block;
+      opacity: 0.7;
+    }
+
+    .quote-mark {
+      font-size: 48px;
+      line-height: 0.8;
+      color: #ff2d55;
+      opacity: 0.35;
+      font-family: Georgia, serif;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .quote-text {
+      font-size: 15px;
+      line-height: 1.9;
+      color: #ffe0ea;
+      font-style: italic;
+    }
+
+    .quote-author {
+      margin-top: 14px;
+      font-size: 11px;
+      color: #ff8fa3;
+      opacity: 0.7;
+      text-align: right;
+      letter-spacing: 0.06em;
+    }
+
+    .cake-section {
+      text-align: center;
+      position: relative; z-index: 3;
+      margin: 44px auto 24px;
+      padding: 0 20px;
+      animation: rise 0.9s ease both;
+    }
+
+    .cake-emoji {
+      font-size: 76px;
+      display: inline-block;
+      animation: float 3.2s ease-in-out infinite;
+      filter: drop-shadow(0 10px 30px rgba(255,45,85,0.5));
+    }
+
+    .wish-box {
+      max-width: 580px;
+      margin: 26px auto 0;
+      background: linear-gradient(135deg, rgba(255,45,85,0.1) 0%, rgba(180,0,40,0.06) 100%);
+      border: 0.5px solid rgba(255,45,85,0.35);
+      border-radius: 22px;
+      padding: 32px 36px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wish-box::before {
+      content: '♥';
+      position: absolute;
+      top: -20px; right: -10px;
+      font-size: 120px;
+      color: rgba(255,45,85,0.04);
+      pointer-events: none;
+    }
+
+    .wish-title {
+      font-size: 20px;
+      color: #ff6b8a;
+      margin-bottom: 14px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    .wish-text {
+      font-size: 14px;
+      line-height: 1.95;
+      color: #ffd0dd;
+      opacity: 0.92;
+      font-style: italic;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 38px auto;
+      position: relative; z-index: 3;
+      max-width: 300px;
+    }
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,45,85,0.5));
+    }
+    .divider-line.r {
+      background: linear-gradient(90deg, rgba(255,45,85,0.5), transparent);
+    }
+    .divider-heart {
+      font-size: 16px;
+      color: #ff2d55;
+      filter: drop-shadow(0 0 8px #ff2d55);
+      animation: heartbeat 1.5s ease-in-out infinite;
+    }
+
+    .footer {
+      text-align: center;
+      position: relative; z-index: 3;
+      padding: 20px;
+      font-size: 13px;
+      color: #ff8fa3;
+      opacity: 0.55;
+      letter-spacing: 0.06em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient glow orbs -->
+  <div class="orb" style="width:320px;height:320px;top:-80px;left:-80px;background:rgba(200,0,40,0.15);animation-duration:7s;animation-delay:0s"></div>
+  <div class="orb" style="width:260px;height:260px;bottom:-60px;right:-60px;background:rgba(180,0,60,0.12);animation-duration:9s;animation-delay:2s"></div>
+  <div class="orb" style="width:200px;height:200px;top:40%;left:60%;background:rgba(220,20,60,0.08);animation-duration:11s;animation-delay:4s"></div>
+
+  <div class="stars-bg" id="stars"></div>
+
+  <div class="hero">
+    <div class="heart-wrap">
+      <div class="heart-ring"></div>
+      <div class="heart-icon">♥</div>
+    </div>
+    <h1 class="hero-title">Happy Birthday,<br>Sakthi Devi 🌼</h1>
+    <p class="hero-sub">From across the distance, this heart quietly celebrates you</p>
+    <div class="name-badge">🎂 &nbsp; To the one who doesn't know &nbsp; 🌸</div>
+  </div>
+
+  <div class="rose-line">
+    <div class="rose-line-bar"></div>
+    <span class="rose-dot">❧</span>
+    <div class="rose-line-bar right"></div>
+  </div>
+
+  <div class="cake-section">
+    <div class="cake-emoji">🎂</div>
+    <div class="wish-box">
+      <div class="wish-title">A wish I can't say out loud</div>
+      <p class="wish-text">
+        You'll never know that on your birthday, someone smiled just thinking of you —
+        someone hoped your day was full of joy, warmth, and every little thing that makes you happy.
+        The candles burn, the wish is whispered — and it's always for you.
+      </p>
+    </div>
+  </div>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-heart">♥</span>
+    <div class="divider-line r"></div>
+  </div>
+
+  <div class="section">
+    <p class="section-label">Words for the one I love in silence</p>
+    <div class="quote-grid">
+
+      <div class="quote-card">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">I tried to write your name across the sky, but the wind carried it away. I traced it into the sand, but the tides erased every letter. So I carved it somewhere no force could ever reach — inside my heart, where it lives quietly, endlessly, and without goodbye.</p>
+        <p class="quote-author">— A secret admirer</p>
+      </div>
+
+      <div class="quote-card">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">There is a quiet kind of pain in loving someone who doesn't know — in watching their smile from a distance, in holding a thousand unsaid words behind your silence. They live their world freely… while you carry them in yours, every single day.</p>
+        <p class="quote-author">— Anonymous</p>
+      </div>
+
+      <div class="quote-card">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">Happy birthday to the one who lives in my thoughts more often than I admit — the one who turns ordinary moments into something that lingers. You may never realize it, but simply existing as you are has been enough to make my world feel softer, warmer… brighter.</p>
+        <p class="quote-author">— From the heart</p>
+      </div>
+
+      <div class="quote-card">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">I didn't fall for you all at once — it happened quietly, like leaves letting go in autumn. Soft, unnoticed, almost invisible to the world… but to me, it was everything. A slow surrender I never meant to resist.</p>
+        <p class="quote-author">— Anonymous</p>
+      </div>
+
+      <div class="quote-card">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">The day you were born, the universe must have exhaled something beautiful — because every year, when this day returns, the world feels a little lighter, a little kinder. And somewhere within it, I find myself grateful… just because you exist.</p>
+        <p class="quote-author">— Unknown</p>
+      </div>
+
+      <div class="quote-card">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">You deserve the kind of love that arrives gently and stays — flowers without a reason, words that find you in the quiet of midnight, and a presence that never walks away when things become difficult. I hope, even if it isn't from me, you feel that kind of love today… and always.</p>
+        <p class="quote-author">— A secret admirer</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-heart">♥</span>
+    <div class="divider-line r"></div>
+  </div>
+
+  <div class="footer">
+    made with a quiet, hopeful heart &nbsp; ♥ &nbsp; happy birthday, Sakthi Devi
+  </div>
+
+  <script>
+    const starsEl = document.getElementById('stars');
+    const starColors = ['#ffffff','#ffd0dd','#ffb3c6','#ff8fa3','#ffd4a0'];
+    for (let i = 0; i < 100; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const sz = Math.random() > 0.75 ? 3 : Math.random() > 0.5 ? 2 : 1.5;
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 100 + '%';
+      s.style.width = sz + 'px';
+      s.style.height = sz + 'px';
+      s.style.background = starColors[Math.floor(Math.random() * starColors.length)];
+      s.style.animationDelay = (Math.random() * 5) + 's';
+      s.style.animationDuration = (1.5 + Math.random() * 4) + 's';
+      starsEl.appendChild(s);
+    }
+
+    const petals = ['🌹', '❤️', '🌸', '💋', '💕', '🌷', '💝', '✨'];
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.textContent = petals[Math.floor(Math.random() * petals.length)];
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.animationDuration = (7 + Math.random() * 11) + 's';
+      p.style.animationDelay = (Math.random() * 14) + 's';
+      p.style.opacity = 0.45 + Math.random() * 0.5;
+      p.style.fontSize = (11 + Math.random() * 13) + 'px';
+      document.body.appendChild(p);
+    }
+  </script>
+
+</body>
+</html>
